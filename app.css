@@ -1,0 +1,34 @@
+/* Only what this app adds to ea.css. */
+html { background: var(--bg-page); }
+body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; }
+[hidden] { display: none !important; }
+#main { flex: 1; width: 100%; }
+#main h1:focus { outline: none; }
+#bar { position: sticky; bottom: 0; background: var(--bg-page); }
+#bar:empty { display: none; }
+#bar .ea-bar { max-width: var(--ea-page); margin: 0 auto; }
+#back { margin-left: -12px; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { padding: 0 0 var(--space-3); }
+select.ea-input { appearance: auto; }
+.start { justify-self: start; }
+.outdent { margin-left: -12px; }
+.count { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; gap: var(--space-2); text-align: center; }
+.count button { width: 48px; padding: 0; }
+.child { display: flex; align-items: end; gap: var(--space-2); }
+.child .ea-field { flex: 1; }
+.part summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); min-height: 44px; cursor: pointer; list-style: none; }
+.part summary::-webkit-details-marker { display: none; }
+.part summary small { display: block; font: 400 14px/1.45 var(--font-body); color: var(--fg-tertiary); }
+.part summary > :first-child { flex: 1; min-width: 0; }
+.part .sum { max-width: 46%; text-align: right; }
+.part summary .ea-icon { transition: transform 120ms var(--ea-ease); }
+.part[open] summary .ea-icon { transform: rotate(180deg); }
+.part .ea-rows { margin-top: var(--space-3); }
+.ea-row dd { text-align: right; }
+.list { margin: var(--space-2) 0 0; padding-left: 20px; }
+@media print {
+  .ea-header__btn, #bar, .ea-chips, .noprint { display: none !important; }
+  .ea-card { break-inside: avoid; }
+  .ea-card--total { border: 2px solid; }
+}
