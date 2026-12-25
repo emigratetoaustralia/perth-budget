@@ -132,7 +132,7 @@ function gate() {
   return { back: `#${steps().at(-1)}`, html: `<form class="ea-stack ea-stack--lg" id="gate" novalidate><div class="ea-stack ea-stack--sm"><h1 class="ea-title" tabindex="-1">Бюджетът ти е готов</h1>
     <p class="ea-lead">Въведи кода от Patreon, за да го видиш.</p></div><div class="ea-field"><label class="ea-field__label" for="code">Код за достъп</label>
     <input class="ea-input" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-error"><p class="ea-field__error" id="code-error" role="alert"></p></div>
-    <button class="ea-btn ea-btn--primary ea-btn--full">Отключи</button><a class="ea-btn ea-btn--quiet start outdent" href="${POST}" target="_blank" rel="noopener">Вземи кода от Patreon${icon('ext')}</a></form>` };
+    <div class="ea-stack ea-stack--sm"><button class="ea-btn ea-btn--primary ea-btn--full">Отключи</button><a class="ea-btn ea-btn--secondary ea-btn--full" href="${POST}" target="_blank" rel="noopener">Вземи кода от Patreon${icon('ext')}</a></div></form>` };
 }
 
 // ---------- Moving between screens. The address holds the screen, so the phone's Back works ----------
@@ -177,7 +177,8 @@ document.addEventListener('click', (e) => {
 });
 back.addEventListener('click', () => go(current.back));
 
-const digits = (v) => { const n = Number(v.replace(/[^\d.,]/g, '').replace(/[\s,](?=\d{3}\b)/g, '').replace(',', '.')); return v.trim() && Number.isFinite(n) ? n : null; };
+// "1.200", "1,200" and "1 200" are all twelve hundred: a dot or comma before exactly three digits only groups them.
+const digits = (v) => { const t = v.replace(/[^\d.,]/g, '').replace(/[.,](?=\d{3}(?:\D|$))/g, '').replace(',', '.'), n = Number(t); return t && Number.isFinite(n) ? n : null; };
 main.addEventListener('input', (e) => { if (e.target.dataset.kind === 'amount') set({ [e.target.name]: digits(e.target.value) }); });
 main.addEventListener('change', (e) => {
   const { name, value, dataset } = e.target;

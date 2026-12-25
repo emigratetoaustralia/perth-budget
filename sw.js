@@ -1,5 +1,5 @@
 // Network first, so people online always get the latest rents. The cache is for offline use.
-const CACHE = 'perth-budget-36411edaa7';
+const CACHE = 'perth-budget-b4993bd4bd';
 const FILES = ["./","app.css","app.js","calc.js","ea.css","fonts/montserrat-cyrillic-wght-normal.woff2","fonts/montserrat-latin-wght-normal.woff2","fonts/open-sans-cyrillic-wght-normal.woff2","fonts/open-sans-latin-wght-normal.woff2","icon-192.png","icon-512.png","icon-maskable-512.png","icon.svg","index.html","info.json","manifest.json","prices.json","store.js","text.js","theme.js","vault.js"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
