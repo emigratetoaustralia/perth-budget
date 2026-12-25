@@ -4,6 +4,8 @@ import { openWithCode, openWithKey } from './vault.js';
 import { LINES, MISSING, NOTES } from './text.js';
 
 const POST = 'https://www.patreon.com/emigratetoaustralia/posts/kolko-pari-predi-161126612';
+const STARTOV = 'https://emigratetoaustralia.github.io/startov-paket/';
+const STARTOV_POST = 'https://www.patreon.com/posts/158550273';
 const load = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
 const save = (key, value) => { try { value == null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch {} };
 const track = (path) => window.goatcounter?.count?.({ path, title: path, event: true }); // step names only, never amounts
@@ -123,16 +125,25 @@ function results() {
         <div class="ea-row"><dt>Преди заминаване</dt><dd>${range(r.before)}</dd></div><div class="ea-row"><dt>При пристигане</dt><dd>${range(r.arrival)}</dd></div>
         ${a.livingMonths ? `<div class="ea-row"><dt>${months(a.livingMonths)} живот в Пърт<small>Без наема, който вече си платил</small></dt><dd>${range(t.living)}</dd></div>` : ''}
         ${a.bufferPct ? `<div class="ea-row"><dt>Резерв, ${a.bufferPct}%</dt><dd>${range(t.buffer)}</dd></div>` : ''}</dl></section>
+      ${nextStep()}
       <p class="ea-note">Цените са проверени на ${info.checked} Част от тях са приблизителни. Провери таксите за визата в сайта на Home Affairs, преди да платиш.</p>
       <button class="ea-btn ea-btn--quiet start outdent noprint" data-do="restart">Изтрий отговорите и започни отначало</button></div>`,
     bar: '<div class="ea-bar"><button class="ea-btn ea-btn--primary" data-do="print">Запази като PDF</button></div>',
   };
 }
+// Next step after the budget. People who already unlocked Стартов пакет on this device go straight to it.
+function nextStep() {
+  const own = load('ea-startov-key');
+  return `<section class="ea-card ea-stack noprint" id="next"><h2 class="ea-h3">А какво трябва да свършиш и кога?</h2>
+    <p>Стартов пакет подрежда задачите ти преди полета и през първите 30 дни в Пърт според датата на пристигане, визата и дали идваш с деца.</p>
+    <a class="ea-btn ea-btn--secondary start" data-track="budget-to-startov${own ? '-app' : ''}" href="${own ? STARTOV : STARTOV_POST}" target="_blank" rel="noopener">${own ? 'Отвори' : 'Виж'} Стартов пакет${icon('ext')}</a>
+    ${own ? '' : '<p class="ea-note">И двете приложения са включени в нивото Мигрант в Patreon.</p>'}</section>`;
+}
 function gate() {
   return { back: `#${steps().at(-1)}`, html: `<form class="ea-stack ea-stack--lg" id="gate" novalidate><div class="ea-stack ea-stack--sm"><h1 class="ea-title" tabindex="-1">Бюджетът ти е готов</h1>
     <p class="ea-lead">Въведи кода от Patreon, за да го видиш.</p></div><div class="ea-field"><label class="ea-field__label" for="code">Код за достъп</label>
     <input class="ea-input" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-error"><p class="ea-field__error" id="code-error" role="alert"></p></div>
-    <div class="ea-stack ea-stack--sm"><button class="ea-btn ea-btn--primary ea-btn--full">Отключи</button><a class="ea-btn ea-btn--secondary ea-btn--full" href="${POST}" target="_blank" rel="noopener">Вземи кода от Patreon${icon('ext')}</a></div></form>` };
+    <div class="ea-stack ea-stack--sm"><button class="ea-btn ea-btn--primary ea-btn--full">Отключи</button><a class="ea-btn ea-btn--secondary ea-btn--full" data-track="budget-get-code" href="${POST}" target="_blank" rel="noopener">Вземи кода от Patreon${icon('ext')}</a></div></form>` };
 }
 
 // ---------- Moving between screens. The address holds the screen, so the phone's Back works ----------
@@ -163,6 +174,8 @@ function render() {
 function redraw(selector) { const y = scrollY; render(); const el = selector && main.querySelector(selector); (el?.disabled ? el.parentElement.querySelector('button:enabled') : el)?.focus({ preventScroll: true }); scrollTo(0, y); }
 
 document.addEventListener('click', (e) => {
+  const out = e.target.closest('a[data-track]');
+  if (out) return track(out.dataset.track);
   const el = e.target.closest('button[data-do],button[data-step],button[data-remove]');
   if (!el) return;
   const { do: what, step, by, min, max, remove } = el.dataset;
@@ -172,7 +185,7 @@ document.addEventListener('click', (e) => {
   const list = steps(), i = list.indexOf(current.name);
   if (what === 'next') { track(`budget-${current.name}`); if (!list[i + 1]) save('ea-budget-done', '1'); go(list[i + 1] ?? 'budget'); }
   if (what === 'back') go(list[i - 1]);
-  if (what === 'print') { for (const d of main.querySelectorAll('details')) d.open = true; print(); }
+  if (what === 'print') { track('budget-pdf'); for (const d of main.querySelectorAll('details')) d.open = true; print(); }
   if (what === 'restart') { deleteAnswers(); save('ea-budget-done', null); a = cleanAnswers(); go('viza'); }
 });
 back.addEventListener('click', () => go(current.back));
