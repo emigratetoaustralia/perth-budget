@@ -143,7 +143,8 @@ function gate() {
   return { back: `#${steps().at(-1)}`, html: `<form class="ea-stack ea-stack--lg" id="gate" novalidate><div class="ea-stack ea-stack--sm"><h1 class="ea-title" tabindex="-1">Бюджетът ти е готов</h1>
     <p class="ea-lead">Въведи кода от Patreon, за да го видиш.</p></div><div class="ea-field"><label class="ea-field__label" for="code">Код за достъп</label>
     <input class="ea-input" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-error"><p class="ea-field__error" id="code-error" role="alert"></p></div>
-    <div class="ea-stack ea-stack--sm"><button class="ea-btn ea-btn--primary ea-btn--full">Отключи</button><a class="ea-btn ea-btn--secondary ea-btn--full" data-track="budget-get-code" href="${POST}" target="_blank" rel="noopener">Вземи кода от Patreon${icon('ext')}</a></div></form>` };
+    <button class="ea-btn ea-btn--primary ea-btn--full">Отключи</button>
+    <div class="ea-stack ea-stack--sm"><p class="ea-note">Нямаш код? Получаваш го с ниво Мигрант, заедно с другото приложение и подробните статии, или като купиш само това приложение в Patreon.</p><a class="ea-btn ea-btn--secondary ea-btn--full" data-track="budget-get-code" href="${POST}" target="_blank" rel="noopener">Вземи кода от Patreon${icon('ext')}</a></div></form>` };
 }
 
 // ---------- Moving between screens. The address holds the screen, so the phone's Back works ----------
