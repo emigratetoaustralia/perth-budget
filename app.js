@@ -154,7 +154,7 @@ function stepScreen(name) {
   const list = steps(), i = list.indexOf(name), s = STEPS[name];
   return { html: `<div class="ea-stack ea-stack--lg"><div class="ea-progress"><div class="ea-progress__label"><span>Стъпка ${i + 1} от ${list.length}</span></div>
     <div class="ea-progress__track" role="progressbar" aria-label="Напредък" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="${i + 1}"><div class="ea-progress__fill" data-width="${((i + 1) / list.length) * 100}"></div></div></div>
-    <div class="ea-stack ea-stack--sm"><h1 class="ea-title" tabindex="-1">${s.title}</h1><p class="ea-lead">${s.lead}</p></div>${s.body()}</div>`,
+    <div class="ea-stack ea-stack--sm"><h1 class="ea-title" tabindex="-1">${s.title}</h1><p class="ea-lead">${s.lead}</p>${i || prices ? '' : '<p class="ea-note">Накрая ще ти трябва код от Patreon.</p>'}</div>${s.body()}</div>`,
   bar: `<div class="ea-bar">${i ? '<button class="ea-btn ea-btn--secondary" data-do="back">Назад</button>' : ''}<button class="ea-btn ea-btn--primary" data-do="next"${s.ready && !s.ready() ? ' disabled' : ''}>${i === list.length - 1 ? 'Виж бюджета' : 'Продължи'}</button></div>` };
 }
 function render() {
